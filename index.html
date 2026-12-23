@@ -8,8 +8,8 @@
   <meta name="description" content="Прокат авто в Астане: от Accent до G63. Выберите машину в 3D-гараже и отправьте заявку в WhatsApp.">
   <title>NN DRIVE: прокат авто в Астане</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.500v15L16 31 3 23.500v-15z' fill='%23f2440d'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BYwmW1fu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B-wVCvI2.css">
+  <script type="module" crossorigin src="./assets/index-CAK1raRs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CObb7t2K.css">
 </head>
 <body>
   <p class="demo">Демо-версия сайта для NN DRIVE. Цены и условия взяты из открытых источников.</p>
@@ -121,17 +121,25 @@
 
   <dialog id="booking" aria-labelledby="bookingTitle">
     <form id="bookingForm">
-      <h2 id="bookingTitle">Заявка</h2>
+      <h2 id="bookingTitle" tabindex="-1" autofocus>Заявка</h2>
       <label>Машина <select id="carSelect"></select></label>
-      <div class="dates">
-        <label>Получение <input type="date" id="from" required></label>
-        <label>Возврат <input type="date" id="to" required></label>
+      <div class="pick" role="group" aria-label="День получения">
+        <p>Забрать <b id="fromText" aria-live="polite"></b></p>
+        <button class="step" id="earlier" type="button" aria-label="Более ранние даты"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button class="step" id="later" type="button" aria-label="Более поздние даты"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+        <div class="cells" id="days"></div>
+      </div>
+      <div class="pick" role="group" aria-label="Срок проката">
+        <p>На срок <b id="termText" aria-live="polite"></b></p>
+        <button class="step" id="less" type="button" aria-label="На сутки меньше"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button class="step" id="more" type="button" aria-label="На сутки больше"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <div class="cells" id="terms7"></div>
       </div>
       <p id="total"></p>
       <p id="message"></p>
       <button class="cta" type="submit">Открыть WhatsApp</button>
       <p class="note">Сообщение уже готово, останется нажать «Отправить»</p>
-      <button id="close" type="button">Закрыть</button>
+      <button class="step" id="close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </form>
   </dialog>
 
