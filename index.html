@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Прокат авто в Астане: от Accent до G63. Выберите машину в 3D-гараже и отправьте заявку в WhatsApp.">
+  <title>NN DRIVE: прокат авто в Астане</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.500v15L16 31 3 23.500v-15z' fill='%23f2440d'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-BqvjqVlN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DFjEk39p.css">
+</head>
+<body>
+  <p class="demo">Демо-версия сайта для NN DRIVE. Цены и условия взяты из открытых источников.</p>
+
+  <header class="top">
+    <a class="logo" href="#garage" aria-label="NN DRIVE, в начало">NN <b>DRIVE</b></a>
+    <nav aria-label="Разделы">
+      <a href="#garage">Гараж</a>
+      <a href="#fleet">Автопарк</a>
+      <a href="#terms">Условия</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+77071101017">8 707 110 10 17</a>
+  </header>
+
+  <main>
+    <section class="garage" id="garage" aria-label="3D-гараж">
+      <div class="stage">
+        <canvas id="scene" aria-label="3D-модель машины, её можно вращать"></canvas>
+        <img id="fallback" src="data:," alt="">
+      </div>
+      <div class="ui">
+        <div class="title">
+          <h1>Прокат авто в Астане</h1>
+          <h2 aria-live="polite"><span id="brand"></span><b id="model"></b></h2>
+          <p id="trim"></p>
+          <p class="hint">Покрутите машину и поменяйте цвет</p>
+        </div>
+
+        <div class="nav" role="group" aria-label="Выбор машины">
+          <button class="arrow" id="prev" type="button" aria-label="Предыдущая машина"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+          <span id="counter"></span>
+          <button class="arrow" id="next" type="button" aria-label="Следующая машина"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+          <div id="thumbs"></div>
+        </div>
+
+        <div class="panel">
+          <ul id="stats"></ul>
+          <div class="paint">
+            <p>Цвет: <span id="colorName"></span></p>
+            <div id="colors"></div>
+            <div id="finishes" role="group" aria-label="Покрытие">
+              <button type="button" data-f="gloss">Глянец</button>
+              <button type="button" data-f="metallic">Металлик</button>
+              <button type="button" data-f="matte">Мат</button>
+            </div>
+            <p class="color-note">Цвета для примера, наличие уточнит менеджер</p>
+          </div>
+          <div class="deal">
+            <div><span id="price"></span> <small>за сутки, ориентировочно</small></div>
+            <button class="cta" id="book" type="button">Забронировать</button>
+          </div>
+        </div>
+        <p id="status" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="block" id="fleet">
+      <div class="head">
+        <h2>Автопарк и цены</h2>
+        <p>Больше 100 машин в парке. Здесь основные модели, наличие на ваши даты подтвердит менеджер.</p>
+      </div>
+      <div id="filter" role="group" aria-label="Класс машины"></div>
+      <ul id="list"></ul>
+      <p class="note">Цены за сутки ориентировочные, по данным 2ГИС на 23 сентября 2025.</p>
+    </section>
+
+    <section class="block" id="terms">
+      <div class="head">
+        <h2>Условия проката</h2>
+        <p>Оформление занимает около 15 минут.</p>
+      </div>
+      <div class="terms">
+        <div class="need">
+          <h3>Что нужно</h3>
+          <ul>
+            <li>Удостоверение личности</li>
+            <li>Водительские права</li>
+            <li>Стаж от 3 лет</li>
+          </ul>
+          <h3>Оплата</h3>
+          <p>Картой, наличными, банковским переводом или по QR. Размер залога уточните у менеджера в WhatsApp.</p>
+          <h3>Нельзя</h3>
+          <p>Передавать руль другому человеку, работать в такси, садиться за руль нетрезвым.</p>
+        </div>
+        <dl class="limits">
+          <div><dt>Пробег в сутки</dt><dd>200 <span>км</span></dd><dd class="extra">Дальше 100 ₸ за каждый километр</dd></div>
+          <div><dt>Скорость в городе</dt><dd>60 <span>км/ч</span></dd></div>
+          <div><dt>Скорость на трассе</dt><dd>140 <span>км/ч</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="contacts">
+      <div class="head">
+        <h2>На связи круглосуточно</h2>
+        <p>Больше 10 лет на рынке, рейтинг 5 в 2ГИС.</p>
+      </div>
+      <div class="contacts">
+        <address>
+          <a class="big" href="tel:+77071101017">8 707 110 10 17</a>
+          <a class="big" href="tel:+77011714441">8 701 171 44 41</a>
+          <p>Астана, ул. Е 797, 2</p>
+          <p class="links">
+            <a href="https://2gis.kz/astana/firm/70000001028507103" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+            <a href="https://www.instagram.com/avtoprokat_astana/" target="_blank" rel="noopener">Instagram</a>
+            <a href="mailto:avtoprokat_astana@mail.ru">avtoprokat_astana@mail.ru</a>
+          </p>
+        </address>
+        <button class="cta" id="ask" type="button">Подобрать машину на даты</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="booking" aria-labelledby="bookingTitle">
+    <form id="bookingForm">
+      <h2 id="bookingTitle">Заявка</h2>
+      <label>Машина <select id="carSelect"></select></label>
+      <div class="dates">
+        <label>Получение <input type="date" id="from" required></label>
+        <label>Возврат <input type="date" id="to" required></label>
+      </div>
+      <p id="total"></p>
+      <p id="message"></p>
+      <button class="cta" type="submit">Открыть WhatsApp</button>
+      <p class="note">Сообщение уже готово, останется нажать «Отправить».</p>
+      <button id="close" type="button">Закрыть</button>
+    </form>
+  </dialog>
+
+</body>
+</html>
