@@ -8,8 +8,9 @@
   <meta name="description" content="Прокат авто в Астане: от Accent до G63. Выберите машину в 3D-гараже и отправьте заявку в WhatsApp.">
   <title>NN DRIVE: прокат авто в Астане</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.500v15L16 31 3 23.500v-15z' fill='%23f2440d'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-CAK1raRs.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CObb7t2K.css">
+  <script type="module" crossorigin src="./assets/index-CbrP0V19.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/store-IN_taXec.js">
+  <link rel="stylesheet" crossorigin href="./assets/store-NnW9jJCM.css">
 </head>
 <body>
   <p class="demo">Демо-версия сайта для NN DRIVE. Цены и условия взяты из открытых источников.</p>
@@ -62,14 +63,37 @@
       </div>
     </section>
 
+    <section class="block" id="promos" hidden>
+      <div class="head"><h2>Акции</h2></div>
+      <ul id="promoList"></ul>
+    </section>
+
     <section class="block" id="fleet">
       <div class="head">
         <h2>Автопарк и цены</h2>
         <p>Больше 100 машин в парке. Здесь основные модели, наличие на ваши даты подтвердит менеджер.</p>
       </div>
-      <div id="filter" role="group" aria-label="Класс машины"></div>
+      <div id="fClass" role="group" aria-label="Класс машины"></div>
+      <div class="filters">
+        <label>Марка <select id="fBrand"></select></label>
+        <label>Год <select id="fYear"></select></label>
+        <label>Цена за сутки <select id="fPrice"></select></label>
+        <label>Сначала <select id="fSort">
+          <option value="cheap">дешевле</option>
+          <option value="dear">дороже</option>
+          <option value="fresh">новее</option>
+        </select></label>
+      </div>
+      <div class="bar">
+        <p id="count" role="status"></p>
+        <button class="link" id="fReset" type="button" hidden>Сбросить фильтры</button>
+        <button class="link" id="showAll" type="button" aria-expanded="false">Показать все</button>
+        <button class="step" id="slidePrev" type="button" aria-label="Листать назад"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button class="step" id="slideNext" type="button" aria-label="Листать вперёд"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
       <ul id="list"></ul>
-      <p class="note">Цены за сутки ориентировочные, по данным 2ГИС на 23 сентября 2025</p>
+      <p id="nothing" hidden>Таких машин в каталоге нет. <button class="link" id="fReset2" type="button">Сбросить фильтры</button></p>
+      <p class="note">Цены за сутки ориентировочные, по данным 2ГИС на 23 сентября 2025. Фото для примера</p>
     </section>
 
     <section class="block" id="terms">
@@ -99,25 +123,46 @@
     </section>
 
     <section class="block" id="contacts">
-      <div class="head">
-        <h2>На связи круглосуточно</h2>
-        <p>Больше 10 лет на рынке, рейтинг 5 в 2ГИС</p>
-      </div>
       <div class="contacts">
-        <address>
+        <div>
+          <h2>На связи круглосуточно</h2>
+          <p>Больше 10 лет на рынке, рейтинг 5 в 2ГИС</p>
           <a class="big" href="tel:+77071101017">8 707 110 10 17</a>
           <a class="big" href="tel:+77011714441">8 701 171 44 41</a>
-          <p>Астана, ул. Е 797, 2</p>
-          <p class="links">
-            <a href="https://2gis.kz/astana/firm/70000001028507103" target="_blank" rel="noopener">Открыть в 2ГИС</a>
-            <a href="https://www.instagram.com/avtoprokat_astana/" target="_blank" rel="noopener">Instagram</a>
-            <a href="mailto:avtoprokat_astana@mail.ru">avtoprokat_astana@mail.ru</a>
-          </p>
+        </div>
+        <address>
+          <a href="https://2gis.kz/astana/firm/70000001028507103" target="_blank" rel="noopener"><span>Адрес в 2ГИС</span>Астана, ул. Е 797, 2</a>
+          <a href="https://www.instagram.com/avtoprokat_astana/" target="_blank" rel="noopener"><span>Instagram</span>@avtoprokat_astana</a>
+          <a href="mailto:avtoprokat_astana@mail.ru"><span>Почта</span>avtoprokat_astana@mail.ru</a>
         </address>
-        <button class="cta" id="ask" type="button">Подобрать машину на даты</button>
       </div>
     </section>
   </main>
+
+  <footer>
+    <details><summary>Авторы фотографий</summary><ul id="credits"></ul></details>
+    <a href="admin.html">Админка (демо)</a>
+  </footer>
+
+  <dialog id="car" aria-labelledby="carName">
+    <div class="viewer">
+      <div class="shot"><div id="carPhoto"></div><p id="carCredit"></p></div>
+      <div class="info">
+        <h2 id="carName" tabindex="-1" autofocus></h2>
+        <p id="carText"></p>
+        <dl id="carFacts"></dl>
+        <p class="car-price"><b id="carPrice"></b> <small>за сутки, ориентировочно</small></p>
+        <button class="cta" id="carBook" type="button">Забронировать</button>
+        <button class="second" id="carLook" type="button">Смотреть в 3D</button>
+      </div>
+      <div class="turn">
+        <button class="step" id="carPrev" type="button" aria-label="Предыдущая машина"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <span id="carPlace"></span>
+        <button class="step" id="carNext" type="button" aria-label="Следующая машина"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+      <button class="step close" id="carClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
 
   <dialog id="booking" aria-labelledby="bookingTitle">
     <form id="bookingForm">
